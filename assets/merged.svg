@@ -10,7 +10,7 @@
 <rect x=".5" y=".5" width="1199" height="765" rx="22" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
 <text x="24" y="54" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="url(#g)" letter-spacing="-1">Merged upstream</text>
 <text x="24" y="82" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#64748b">live from the GitHub API · refreshed daily · sorted by stars</text>
-<text x="1176" y="56" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="34" font-weight="800" fill="#f1f5f9">97.7k★</text>
+<text x="1176" y="56" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="34" font-weight="800" fill="#f1f5f9">97.8k★</text>
 <text x="1176" y="80" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#64748b">20 PRs · 15 repos</text>
 <g opacity="0" transform="translate(24 134)">
 <animateTransform attributeName="transform" type="translate" from="24 134" to="24 118" begin="0.00s" dur=".7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/>
@@ -88,7 +88,7 @@
 <text x="66" y="54" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">huggingface_hub</text>
 <text x="348" y="34" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#fbbf24">★ 4.1k</text>
 <rect x="22" y="72" width="324" height="4" rx="2" fill="#1e293b"/>
-<rect x="22" y="72" width="0" height="4" rx="2" fill="url(#g)"><animate attributeName="width" from="0" to="262" begin="0.75s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect>
+<rect x="22" y="72" width="0" height="4" rx="2" fill="url(#g)"><animate attributeName="width" from="0" to="263" begin="0.75s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect>
 <text x="22" y="97" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12"><tspan fill="#4ade80">✓ 1 merged</tspan><tspan fill="#64748b">  #5257</tspan></text>
 </g><g opacity="0" transform="translate(24 390)">
 <animateTransform attributeName="transform" type="translate" from="24 390" to="24 374" begin="0.42s" dur=".7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/>
