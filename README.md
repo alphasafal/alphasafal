@@ -21,15 +21,17 @@ B.Tech Computer Science, VIT Vellore · Class of 2027 · Open to backend and dev
 
 ### [exchange-core](https://github.com/alphasafal/exchange-core) · C++20
 
-A single-node matching engine and exchange simulator with a write-ahead journal and deterministic replay. If a process stops after writing an order but before replying, how can the client safely retry? The design uses increasing order IDs per account and instrument. The trade-off is that clients must coordinate those IDs.
+A single-node matching engine and exchange simulator with a write-ahead journal and deterministic replay. If a process stops after writing an order but before replying, how can the client safely retry? The design uses increasing order IDs per account and instrument. Clients must coordinate those IDs because live orders on the same instrument share an ID space.
 
 [Design alternatives](https://github.com/alphasafal/exchange-core/blob/main/docs/adr/0004-increasing-order-ids.md) · [Crash and retry tests](https://github.com/alphasafal/exchange-core/blob/main/tests/test_resend.cpp) · [Run the engine in your browser](https://alphasafal.github.io/exchange-core/)
+
+**A correctness bug.** Repricing a post-only order across the spread could remove it from the book while the risk engine still counted it. The [fix and regression tests](https://github.com/alphasafal/exchange-core/commit/12cb4e7a1e93f307a6009647daf8ade4b3c1ac00) check that a refused amendment preserves the original order, its place in the queue and the account’s exposure. [Compiler and sanitizer checks](https://github.com/alphasafal/exchange-core/actions/runs/49739371526).
 
 **A benchmark I corrected.** Of 250,000 cancellations in the original synthetic workload, 164,116 targeted orders that had already filled. I separated those rejections from the cost of removing a live order and [published both workloads and their limits](https://github.com/alphasafal/exchange-core/blob/main/docs/comparison.md#a-correction-to-the-original-benchmark).
 
 ### [CONTRI](https://github.com/alphasafal/contri) · TypeScript
 
-A browser extension and MCP server that help contributors decide whether a GitHub issue is available. It shows the public evidence behind each verdict. In [a contributor’s pull request](https://github.com/alphasafal/contri/pull/18#issuecomment-6271570769), I caught a keyboard interaction that broke after dragging the launcher and requested a regression test.
+A browser extension that helps contributors decide whether a GitHub issue is available. It shows the public evidence behind each verdict. In [a contributor’s pull request](https://github.com/alphasafal/contri/pull/18#issuecomment-6271570769), I caught a keyboard interaction that broke after dragging the launcher and requested a regression test.
 
 [Install the extension](https://chromewebstore.google.com/detail/njglkdpnkbieohopledjohcpkafogbid) · [How the metrics work](https://github.com/alphasafal/contri/blob/main/docs/METRICS.md) · [Test cases](https://github.com/alphasafal/contri/blob/main/tests/unit/claims.test.ts)
 
@@ -37,10 +39,4 @@ A browser extension and MCP server that help contributors decide whether a GitHu
 
 A booking prototype with expiring holds, idempotent checkout and a FIFO waitlist. The database locks the selected seats in a consistent order. A concurrency test sends 20 competing requests for one seat. Payment is simulated.
 
-[Concurrency tests](https://github.com/alphasafal/ticket-booking-system/tree/main/tests/concurrency) · [Transaction design](https://github.com/alphasafal/ticket-booking-system/blob/main/docs/SYSTEM_DESIGN.md)
-
-## More work
-
-- [AI Eval Engineering](https://github.com/alphasafal/ai-eval-engineering) compares agent versions case by case and checks release criteria. The included benchmark uses a deterministic simulator.
-- [Lastseat](https://github.com/alphasafal/lastseat) is an archived challenge project that tests 50 concurrent requests for one remaining team spot. [See the CI run](https://github.com/alphasafal/lastseat/actions/runs/43363426852).
-- [Notchburn](https://github.com/alphasafal/notchburn) is a SwiftUI app for following local development tasks and reviewing coding agent actions.
+[Concurrency tests](https://github.com/alphasafal/ticket-booking-system/tree/main/tests/concurrency) · [Transaction design](https://github.com/alphasafal/ticket-booking-system/blob/main/docs/SYSTEM_DESIGN.md) · [41 checks on PostgreSQL 16](https://github.com/alphasafal/ticket-booking-system/actions/runs/49738555984)
