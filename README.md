@@ -2,7 +2,7 @@
 
 **Backend systems and developer tools** · C++20, Python, TypeScript, PostgreSQL
 
-I work on what happens when a request arrives twice, a process dies before it replies, or two people try to book the same seat. I like to start with a failing test and explain the trade-off behind the fix.
+I work on what happens when a request arrives twice, a process dies before it replies, or two people try to book the same seat.
 
 B.Tech Computer Science, VIT Vellore · Class of 2027 · Open to backend and developer infrastructure roles in India
 
@@ -25,18 +25,22 @@ A single-node matching engine and exchange simulator with a write-ahead journal 
 
 [Design alternatives](https://github.com/alphasafal/exchange-core/blob/main/docs/adr/0004-increasing-order-ids.md) · [Crash and retry tests](https://github.com/alphasafal/exchange-core/blob/main/tests/test_resend.cpp) · [Run the engine in your browser](https://alphasafal.github.io/exchange-core/)
 
-**A correctness bug.** Repricing a post-only order across the spread could remove it from the book while the risk engine still counted it. The [fix and regression tests](https://github.com/alphasafal/exchange-core/commit/12cb4e7a1e93f307a6009647daf8ade4b3c1ac00) check that a refused amendment preserves the original order, its place in the queue and the account’s exposure. [Compiler and sanitizer checks](https://github.com/alphasafal/exchange-core/actions/runs/49739371526).
+**Order priority after a rejected change.** Repricing a post-only order across the spread could remove it from the book while the risk engine still counted it. The [fix and regression tests](https://github.com/alphasafal/exchange-core/commit/12cb4e7a1e93f307a6009647daf8ade4b3c1ac00) check that a refused amendment preserves the original order, its place in the queue and the account’s exposure. [Compiler and sanitizer checks](https://github.com/alphasafal/exchange-core/actions/runs/49739371526).
 
-**A benchmark I corrected.** Of 250,000 cancellations in the original synthetic workload, 164,116 targeted orders that had already filled. I separated those rejections from the cost of removing a live order and [published both workloads and their limits](https://github.com/alphasafal/exchange-core/blob/main/docs/comparison.md#a-correction-to-the-original-benchmark).
+**Benchmark correction.** Of 250,000 cancellations in the original synthetic workload, 164,116 targeted orders that had already filled. I separated those rejections from the cost of removing a live order and [published both workloads and their limits](https://github.com/alphasafal/exchange-core/blob/main/docs/comparison.md#a-correction-to-the-original-benchmark).
 
 ### [CONTRI](https://github.com/alphasafal/contri) · TypeScript
 
-A browser extension that helps contributors decide whether a GitHub issue is available. It shows the public evidence behind each verdict. In [a contributor’s pull request](https://github.com/alphasafal/contri/pull/18#issuecomment-6271570769), I caught a keyboard interaction that broke after dragging the launcher and requested a regression test.
+A browser extension that helps contributors decide whether a GitHub issue is available. A refusal like “Please don’t assign this to me” used to mark an issue as taken. [The regression suite](https://github.com/alphasafal/contri/actions/runs/49740167656) now covers refusals, example text and overlapping offers.
+
+**Code review.** In [a contributor’s pull request](https://github.com/alphasafal/contri/pull/18#issuecomment-6271570769), I caught a keyboard interaction that broke after dragging the launcher and requested a regression test.
 
 [Install the extension](https://chromewebstore.google.com/detail/njglkdpnkbieohopledjohcpkafogbid) · [How the metrics work](https://github.com/alphasafal/contri/blob/main/docs/METRICS.md) · [Test cases](https://github.com/alphasafal/contri/blob/main/tests/unit/claims.test.ts)
 
 ### [Ticket Booking System](https://github.com/alphasafal/ticket-booking-system) · PostgreSQL, TypeScript
 
-A booking prototype with expiring holds, idempotent checkout and a FIFO waitlist. The database locks the selected seats in a consistent order. A concurrency test sends 20 competing requests for one seat. Payment is simulated.
+A booking prototype with expiring holds and a FIFO waitlist. In one test, 20 customers compete for a seat and exactly one gets it. Payment is simulated.
 
-[Concurrency tests](https://github.com/alphasafal/ticket-booking-system/tree/main/tests/concurrency) · [Transaction design](https://github.com/alphasafal/ticket-booking-system/blob/main/docs/SYSTEM_DESIGN.md) · [41 checks on PostgreSQL 16](https://github.com/alphasafal/ticket-booking-system/actions/runs/49738555984)
+**When the same client retries.** Two requests could both miss the initial lookup. After waiting for a row lock, the second could report a missing hold even though the booking succeeded. The service now rechecks the key and booking owner after rollback. Eight copies of one checkout return the same booking ID.
+
+[Concurrency tests](https://github.com/alphasafal/ticket-booking-system/tree/main/tests/concurrency) · [Transaction design](https://github.com/alphasafal/ticket-booking-system/blob/main/docs/SYSTEM_DESIGN.md) · [Before the fix, 2 failures](https://github.com/alphasafal/ticket-booking-system/actions/runs/49740658440) · [After the fix, 43 passed](https://github.com/alphasafal/ticket-booking-system/actions/runs/49741203156)
