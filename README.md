@@ -1,62 +1,46 @@
-<img src="assets/hero.svg" alt="Safal Gupta: merged pull requests into upstream open-source projects" width="100%"/>
+# Safal Gupta
 
-<p align="center">
-  <a href="https://safalgupta.tech">Portfolio</a> ·
-  <a href="https://linkedin.com/in/safal-gupta">LinkedIn</a> ·
-  <a href="https://x.com/safallovetocode">X</a> ·
-  <a href="https://hackerrank.com/profile/safallovetocode">HackerRank</a>
-</p>
+**Backend systems and developer tools** · C++20, Python, TypeScript, PostgreSQL
 
-Final-year B.Tech CSE at VIT Vellore. I like systems where correctness and the
-tail latency matter, and I measure before I claim.
+I work on what happens when a request arrives twice, a process dies before it replies, or two people try to book the same seat. I like to start with a failing test and explain the trade-off behind the fix.
 
-### Main project: [exchange-core](https://github.com/alphasafal/exchange-core)
+B.Tech Computer Science, VIT Vellore · Class of 2027 · Open to backend and developer infrastructure roles in India
 
-A C++20 exchange core: a price-time order book, pre-trade risk with a kill
-switch, a write-ahead journal with deterministic replay, and a binary protocol.
+[Portfolio](https://safalgupta.tech/) · [LinkedIn](https://www.linkedin.com/in/safal-gupta/) · [Merged contributions](https://github.com/pulls?q=is%3Apr+author%3Aalphasafal+is%3Amerged+-user%3Aalphasafal)
 
-- **75 ns** per command in process, **zero allocations** on the matching path
-  (enforced by a test), and cost flat from 10 to 5,000 price levels.
-- Against [Liquibook](https://github.com/alphasafal/exchange-core/blob/main/docs/comparison.md)
-  on the same workload: submits are a draw, and cancel p99 is **286 ns vs
-  95 µs**, because Liquibook scans the price level.
-- Correctness is checked against a reference model, three fuzzers, ASan, UBSan
-  and TSan, and a replay digest. 398 tests, 12 CI jobs.
-- Clients can resend an order after a crash without it executing twice. A
-  death test kills the venue between the journal write and the ack to prove it
-  ([ADR 0004](https://github.com/alphasafal/exchange-core/blob/main/docs/adr/0004-increasing-order-ids.md)).
-- [Try it in the browser](https://alphasafal.github.io/exchange-core/) (WebAssembly) ·
-  [design decisions](https://github.com/alphasafal/exchange-core#design-decisions) ·
-  [the benchmark bug I found in my own numbers](https://github.com/alphasafal/exchange-core/blob/main/docs/comparison.md#a-correction-to-the-original-benchmark)
+## Fixes in other projects
 
-### Also building
+| Project | What changed | Evidence |
+| --- | --- | --- |
+| AWS Lambda Powertools | Fixed how the Kafka reader decodes Protobuf message indexes. The old reader could silently drop fields. | [Patch and regression tests](https://github.com/aws-powertools/powertools-lambda-python/pull/8670) · [Maintainer verification](https://github.com/aws-powertools/powertools-lambda-python/pull/8670#pullrequestreview-5724035451) |
+| Swift Foundation | Corrected calendar quarters on March 31, June 30 and September 30. Added boundary tests for leap and non-leap years. | [Change and review](https://github.com/swiftlang/swift-foundation/pull/2364) |
+| Stripe Python | Made lists of booleans and dates use the same encoding as individual values. | [Patch and tests](https://github.com/stripe/stripe-python/pull/1978) |
+| Google ADK | Preserved multiline skill descriptions when parsing Markdown headers. | [Imported into main via Copybara](https://github.com/google/adk-python/pull/7726#issuecomment-6429853595) |
 
-| | |
-|---|---|
-| **[CONTRI](https://github.com/alphasafal/contri)** | Chrome extension and MCP server. It answers three questions about a GitHub repo: is it alive, do maintainers reply, and is this issue already claimed? |
-| **[VAJRA](https://github.com/alphasafal/vajra)** | Static malware triage. It analyses a suspicious file without running it and explains each verdict. |
-| **[AI Eval Engineering](https://github.com/alphasafal/ai-eval-engineering)** | A TypeScript harness for testing prompts and agents: deterministic graders, trajectory metrics, cost and latency, release gates. |
-| **[Production Agent Skills](https://github.com/alphasafal/production-agent-skills)** | 15 skills for AI coding agents, with behavioural evals. |
+## Projects
 
-### Upstream
+### [exchange-core](https://github.com/alphasafal/exchange-core) · C++20
 
-Merged fixes in projects I use. The list below refreshes daily from the GitHub API.
+A single-node matching engine and exchange simulator with a write-ahead journal and deterministic replay. If a process stops after writing an order but before replying, how can the client safely retry? The design uses increasing order IDs per account and instrument. The trade-off is that clients must coordinate those IDs.
 
-<img src="assets/merged.svg" alt="Merged upstream pull requests, refreshed daily from the GitHub API" width="100%"/>
+[Design alternatives](https://github.com/alphasafal/exchange-core/blob/main/docs/adr/0004-increasing-order-ids.md) · [Crash and retry tests](https://github.com/alphasafal/exchange-core/blob/main/tests/test_resend.cpp) · [Run the engine in your browser](https://alphasafal.github.io/exchange-core/)
 
-<sub>[Open PRs →](https://github.com/pulls?q=is%3Apr+author%3Aalphasafal+is%3Aopen)</sub>
+**A benchmark I corrected.** Of 250,000 cancellations in the original synthetic workload, 164,116 targeted orders that had already filled. I separated those rejections from the cost of removing a live order and [published both workloads and their limits](https://github.com/alphasafal/exchange-core/blob/main/docs/comparison.md#a-correction-to-the-original-benchmark).
 
-<details>
-<summary><b>Hackathon, hiring-challenge and side builds</b> (built in days; the challenge entries are archived)</summary>
+### [CONTRI](https://github.com/alphasafal/contri) · TypeScript
 
-| | |
-|---|---|
-| [Lastseat](https://github.com/alphasafal/lastseat) | Team formation where 50 people race for the last seat and exactly one gets it. Hack4Hack 2026. |
-| [Virtual KAM](https://github.com/alphasafal/snapdeal-virtual-kam) | Voice account manager for Snapdeal sellers, in English, Hindi and Hinglish. Snapdeal take-home. |
-| [Udyam Setu](https://github.com/alphasafal/udyam-setu) | MSME digital onboarding prototype. Airtel SYNC case challenge. |
-| [TwinPilot](https://github.com/alphasafal/twinpilot) | AI agents optimising an EnergyPlus building model behind a safety shield. Eco-Loop hackathon. |
-| [MemoryMate](https://github.com/alphasafal/memorymate) | Offline voice task assistant built on whisper.cpp and llama.cpp. Hackathon, 2025. |
-| [Python for Planet 365](https://github.com/alphasafal/python-for-planet-365) | A 365-day Python and sustainability curriculum. Day 1 done; paused. |
-| [GitRishta](https://github.com/alphasafal/gitrishta) | Your GitHub profile as an Indian shaadi biodata. A weekend joke. |
+A browser extension and MCP server that help contributors decide whether a GitHub issue is available. It shows the public evidence behind each verdict. In [a contributor’s pull request](https://github.com/alphasafal/contri/pull/18#issuecomment-6271570769), I caught a keyboard interaction that broke after dragging the launcher and requested a regression test.
 
-</details>
+[Install the extension](https://chromewebstore.google.com/detail/njglkdpnkbieohopledjohcpkafogbid) · [How the metrics work](https://github.com/alphasafal/contri/blob/main/docs/METRICS.md) · [Test cases](https://github.com/alphasafal/contri/blob/main/tests/unit/claims.test.ts)
+
+### [Ticket Booking System](https://github.com/alphasafal/ticket-booking-system) · PostgreSQL, TypeScript
+
+A booking prototype with expiring holds, idempotent checkout and a FIFO waitlist. The database locks the selected seats in a consistent order. A concurrency test sends 20 competing requests for one seat. Payment is simulated.
+
+[Concurrency tests](https://github.com/alphasafal/ticket-booking-system/tree/main/tests/concurrency) · [Transaction design](https://github.com/alphasafal/ticket-booking-system/blob/main/docs/SYSTEM_DESIGN.md)
+
+## More work
+
+- [AI Eval Engineering](https://github.com/alphasafal/ai-eval-engineering) compares agent versions case by case and checks release criteria. The included benchmark uses a deterministic simulator.
+- [Lastseat](https://github.com/alphasafal/lastseat) is an archived challenge project that tests 50 concurrent requests for one remaining team spot. [See the CI run](https://github.com/alphasafal/lastseat/actions/runs/43363426852).
+- [Notchburn](https://github.com/alphasafal/notchburn) is a SwiftUI app for following local development tasks and reviewing coding agent actions.
